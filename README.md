@@ -213,3 +213,33 @@ project/
 - **Django Admin Console:** [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/)
   - **Username:** `admin`
   - **Password:** `admin123`
+
+---
+
+## 📄 Research Paper and Reproducible Evaluation
+
+- **Paper Title:** *Learned Evidence Fusion for Alert-Fatigue Reduction in a Hybrid Rule, Isolation Forest and Threat-Intelligence SOC Platform*
+- **Authors:** Yash Bhosale, Chinmay Patil, Prashant Pawar, Prof. Satyam Shinde (I2IT Pune)
+- **Status:** Manuscript submitted for peer review
+
+> **Note on Scoring:** The deployed dashboard risk score uses fixed `35/35/15/15` weights, while the paper shows a learned fusion of the same evidence performs better.
+
+### Reproduce Benchmark
+
+```bash
+python experiments/hybrid_benchmark.py core/ml_models --seeds 5
+```
+
+### Summary of Measured Results (5 test seeds × 10,000 windows)
+
+| Detector | Precision | Recall | F1-Score | FPR |
+| :--- | :---: | :---: | :---: | :---: |
+| Rule-Based only (`RULE-01`..`05`) | 33.64% | 70.78% | 45.60% | 19.04% |
+| Isolation Forest only (thr `0.60`) | 100.00% | 23.93% | 38.62% | 0.00% |
+| Isolation Forest only (calibrated `0.505`) | 74.37% | 75.25% | 74.80% | 3.54% |
+| Naive OR (`Rule \| ML \| IOC`) | 36.01% | 78.58% | 49.39% | 19.04% |
+| Composite risk v1 (`35/35/15/15`, `>=51`) | 39.08% | 70.87% | 50.38% | 15.06% |
+| Composite risk v1 (`>=54.0`) | 43.03% | 70.77% | 53.52% | 12.78% |
+| **Learned fusion (proposed)** | **81.07%** | **80.28%** | **80.67%** | **2.56%** |
+
+For full experimental details, ROC-AUC scores, ablations, and limitations, see [experiments/RESULTS.md](experiments/RESULTS.md).

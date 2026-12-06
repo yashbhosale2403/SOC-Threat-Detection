@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "CyberSentinel: AI-Powered SOC Threat Detection & Incident Response Platform"
+type: software
+repository-code: "https://github.com/yashbhosale2403/SOC-Threat-Detection"
+authors:
+  - family-names: Bhosale
+    given-names: Yash
+    orcid: "https://orcid.org/0009-0005-5447-6121"
+  - family-names: Patil
+    given-names: Chinmay
+    orcid: "https://orcid.org/0009-0007-8672-936X"
+  - family-names: Pawar
+    given-names: Prashant
+    orcid: "https://orcid.org/0009-0009-1326-9117"
+  - family-names: Shinde
+    given-names: Satyam
+    orcid: "https://orcid.org/0009-0007-5247-6413"
